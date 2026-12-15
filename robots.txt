@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://alirezagohari.my.id/sitemap.xml
+
+Sitemap: https://aliirezagoharii.github.io/whoami/sitemap.xml
