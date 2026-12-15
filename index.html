@@ -322,7 +322,7 @@
             transition: opacity .3s var(--ease), visibility .3s;
         }
         .mobile-menu.open { visibility: visible; opacity: 1; pointer-events: auto; }
-        body.menu-open { overflow: hidden; }
+        body.menu-open, body.preview-open { overflow: hidden; }
         body.menu-open .nav-inner {
             background: var(--nav-bg); border-color: var(--line);
             -webkit-backdrop-filter: blur(20px) saturate(165%); backdrop-filter: blur(20px) saturate(165%);
@@ -679,6 +679,9 @@
         .media-caption { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding-top: 2px; }
         .media-caption b { display: block; font-size: .76rem; font-weight: 500; color: var(--text-soft); }
         .media-caption small { display: block; margin-top: 3px; font-family: var(--font-mono); font-size: .52rem; color: var(--faint); }
+        .preview-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: .45rem .7rem; border: 1px solid var(--line-2); border-radius: 11px; background: var(--glass); color: var(--text-soft); font-size: .7rem; text-decoration: none; flex: none; transition: background .2s, border-color .2s, color .2s; }
+        .preview-link .i { width: 14px; height: 14px; }
+        .preview-link:hover { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-2); }
         .feature-body { display: flex; flex-direction: column; padding: clamp(24px, 3.4vw, 42px); }
         .case-flag {
             display: inline-flex; align-items: center; gap: .5rem; align-self: flex-start; padding: .3rem .7rem; border-radius: 999px;
@@ -829,6 +832,20 @@
         .toast .i { width: 14px; height: 14px; }
 
         /* ============================================================
+           INTERFACE PREVIEW
+           ============================================================ */
+        .preview-dialog { width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100svh - 32px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line-2); border-radius: 20px; background: var(--bg-elev); color: var(--text); box-shadow: 0 32px 120px rgba(0, 0, 0, .5); }
+        .preview-dialog:not([open]) { display: none; }
+        .preview-dialog::backdrop { background: rgba(3, 3, 7, .82); }
+        .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+        .preview-kicker { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .13em; text-transform: uppercase; color: var(--accent-2); }
+        .preview-head h2 { margin-top: 2px; font-size: 1.05rem; font-weight: 500; letter-spacing: -.02em; }
+        .preview-dialog img { display: block; width: 100%; height: auto; max-height: calc(100svh - 190px); object-fit: contain; background: #080a0f; }
+        .preview-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 20px; border-top: 1px solid var(--line); }
+        .preview-foot p { max-width: 700px; color: var(--muted); font-size: .76rem; line-height: 1.65; }
+        .preview-foot a { flex: none; }
+
+        /* ============================================================
            REVEAL + SPOTLIGHT
            ============================================================ */
         .js .reveal { opacity: 0; transform: translateY(20px); }
@@ -903,6 +920,7 @@
             .channel { width: 100%; max-width: 340px; }
             .footer-inner { justify-content: center; text-align: center; }
             .footer-right { justify-content: center; }
+            .preview-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
         }
         @media (max-width: 640px) {
             .projects { grid-template-columns: 1fr; }
@@ -966,7 +984,7 @@
                 --btn-bg: #fff; --btn-shadow: none; --shadow: none; --shadow-sm: none; --inset: none;
                 --grad-text: none; --code-bg: #fff; --code-line: #ddd; --shot-border: #ccc;
             }
-            .site-nav, .mobile-menu, .to-top, .toast, .hero-ascii, .page-ascii, .ticker, .scroll-progress, .hero-socials, .scroll-cue, .copy-chip, .code-card, .feature-media, .contact-card::after, .spot::before, .flow::after, .motion-toggle { display: none !important; }
+            .site-nav, .mobile-menu, .to-top, .toast, .hero-ascii, .page-ascii, .ticker, .scroll-progress, .hero-socials, .scroll-cue, .copy-chip, .code-card, .feature-media, .contact-card::after, .spot::before, .flow::after, .motion-toggle, .preview-dialog { display: none !important; }
             body { background: #fff; color: #111; }
             .grad-text { background: none; color: #111; -webkit-text-fill-color: #111; }
             .hero { min-height: auto; padding: 0 0 24px; }
@@ -1501,6 +1519,7 @@
 </svg>
                     <figcaption class="media-caption">
                         <span><b>ZenithCrypto</b><small>Interface preview · Financial workspace</small></span>
+                        <a class="preview-link" href="zenith.svg" data-preview aria-label="Open the ZenithCrypto interface preview"><svg class="i" aria-hidden="true"><use href="#i-expand"/></svg><span>Explore</span></a>
                     </figcaption>
                 </figure>
                 <div class="feature-body">
@@ -1665,6 +1684,20 @@
     </div>
 </footer>
 
+<dialog class="preview-dialog" id="projectPreview" aria-labelledby="previewTitle" aria-describedby="previewDescription">
+    <div class="preview-panel">
+        <div class="preview-head">
+            <div><span class="preview-kicker">Selected work / 01</span><h2 id="previewTitle">ZenithCrypto</h2></div>
+            <button class="icon-btn" type="button" data-preview-close aria-label="Close interface preview" autofocus><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <img src="zenith.svg" width="1200" height="800" loading="lazy" alt="ZenithCrypto interface with a portfolio overview, market prices, chart and holdings table.">
+        <div class="preview-foot">
+            <p id="previewDescription">A financial workspace bringing portfolio management, trading simulation, and a social layer into one product.</p>
+            <a class="preview-link" href="zenith.svg" target="_blank" rel="noopener">Open full size <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </div>
+    </div>
+</dialog>
+
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
     <svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="track" cx="26" cy="26" r="23"/><circle class="fill" id="ringFill" cx="26" cy="26" r="23"/></svg>
     <svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg>
@@ -1772,7 +1805,7 @@
     var pageRegions = [$('main'), $('.site-footer')];
     function menuIsOpen() { return !!(menu && menu.classList.contains('open')); }
     function syncOverlay() {
-        var overlay = menuIsOpen() ? 'menu' : '';
+        var overlay = menuIsOpen() ? 'menu' : preview && preview.open ? 'preview' : '';
         if (overlay) root.setAttribute('data-overlay', overlay);
         else root.removeAttribute('data-overlay');
     }
@@ -1839,6 +1872,38 @@
             if (layer.open) layers.forEach(function (other) { if (other !== layer) other.open = false; });
         });
     });
+
+    /* ---------- full-size interface preview ---------- */
+    var preview = $('#projectPreview');
+    var previewTrigger = null;
+    if (preview && typeof preview.showModal === 'function') {
+        $$('[data-preview]').forEach(function (link) {
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.setAttribute('aria-controls', preview.id);
+            link.addEventListener('click', function (event) {
+                if (event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                if (preview.open) return;
+                previewTrigger = link;
+                var image = $('img', preview);
+                if (image) image.loading = 'eager';
+                preview.showModal();
+                document.body.classList.add('preview-open');
+                syncOverlay();
+            });
+        });
+        $('[data-preview-close]', preview).addEventListener('click', function () { preview.close(); });
+        preview.addEventListener('click', function (event) {
+            var box = preview.getBoundingClientRect();
+            if (event.target === preview && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) preview.close();
+        });
+        preview.addEventListener('close', function () {
+            document.body.classList.remove('preview-open');
+            syncOverlay();
+            if (previewTrigger) previewTrigger.focus({ preventScroll: true });
+            previewTrigger = null;
+        });
+    }
 
     /* ---------- reveal on scroll ---------- */
     var reveals = $$('.reveal');
